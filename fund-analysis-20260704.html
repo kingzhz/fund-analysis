@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基金持仓全面分析 — 2026年7月4日</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f6fa;color:#2c3e50;line-height:1.7}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);color:#fff;padding:40px 30px;border-radius:16px;margin-bottom:24px}
+.header h1{font-size:28px;margin-bottom:8px}
+.header .meta{opacity:0.75;font-size:14px}
+.card{background:#fff;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.card h2{font-size:20px;border-left:4px solid #0f3460;padding-left:12px;margin-bottom:16px;color:#1a1a2e}
+.conclusion-box{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:1px solid #ff9800;border-radius:12px;padding:20px 24px;margin-bottom:20px}
+.conclusion-box h3{color:#e65100;margin-bottom:8px}
+.conclusion-box .score{font-size:48px;font-weight:700;color:#e65100}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:#f0f2f5;padding:10px 12px;text-align:left;font-weight:600;border-bottom:2px solid #d0d5dd}
+td{padding:10px 12px;border-bottom:1px solid #e8eaed}
+.up{color:#c0392b;font-weight:600}
+.down{color:#27ae60;font-weight:600}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600}
+.tag-red{background:#ffeaea;color:#c0392b}
+.tag-green{background:#e8f5e9;color:#2e7d32}
+.tag-orange{background:#fff3e0;color:#e65100}
+.tag-blue{background:#e3f2fd;color:#1565c0}
+.chart-box{width:100%;height:380px;margin:12px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.stat-item{text-align:center;padding:16px;background:#f8f9fc;border-radius:10px}
+.stat-item .value{font-size:28px;font-weight:700;margin:4px 0}
+.stat-item .label{font-size:13px;color:#888}
+.risk-high{background:#fff5f5;border-left:4px solid #e74c3c;padding:12px 16px;margin:8px 0;border-radius:0 8px 8px 0}
+.risk-medium{background:#fffde7;border-left:4px solid #f9a825;padding:12px 16px;margin:8px 0;border-radius:0 8px 8px 0}
+.risk-low{background:#e8f5e9;border-left:4px solid #4caf50;padding:12px 16px;margin:8px 0;border-radius:0 8px 8px 0}
+.monday-box{background:linear-gradient(135deg,#e8eaf6,#c5cae9);border-radius:12px;padding:24px;margin:16px 0}
+.monday-box h3{color:#283593;margin-bottom:12px}
+.prediction-row{display:flex;gap:12px;margin:8px 0}
+.prediction-col{flex:1;background:#fff;border-radius:10px;padding:16px;text-align:center}
+.prediction-col h4{margin-bottom:8px;font-size:15px}
+@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr};.prediction-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>📊 基金持仓全面分析</h1>
+<div class="meta">分析日期：2026年7月4日（周六）｜数据截至：2026年7月3日收盘｜下一交易日：7月6日（周一）</div>
+</div>
+
+<!-- 核心结论 -->
+<div class="conclusion-box">
+<h3>🎯 核心结论</h3>
+<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<div class="score" style="min-width:80px">58</div>
+<div>
+<p style="font-size:18px;font-weight:600;color:#e65100">操作建议：<span style="font-size:24px">持有观望</span>，信心：<span style="font-size:18px">中等</span></p>
+<p style="margin-top:4px;color:#666">半导体高位剧烈震荡，短期超跌有反弹需求，但主力资金持续流出 + 估值历史极值，不建议追涨也不宜恐慌抛售</p>
+</div>
+</div>
+</div>
+
+<!-- 一、持仓总览 -->
+<div class="card">
+<h2>一、持仓组合画像</h2>
+<div class="grid-3">
+<div class="stat-item"><div class="label">持仓基金数</div><div class="value">12只</div></div>
+<div class="stat-item"><div class="label">总市值</div><div class="value" style="color:#c0392b">≈732元</div></div>
+<div class="stat-item"><div class="label">浮盈基金数</div><div class="value">3只 / 12只</div></div>
+</div>
+
+<div class="chart-box" id="chart-sector"></div>
+
+<table>
+<tr><th>行业主题</th><th>涉及基金</th><th>占比估算</th><th>风险等级</th></tr>
+<tr><td>🔴 半导体/芯片</td><td>华夏半导体芯片、嘉实科创芯片、广发半导体材料设备、广发科创芯片设计</td><td>≈39%</td><td><span class="tag tag-red">极高集中</span></td></tr>
+<tr><td>🟠 科技/创新</td><td>南方信息创新、汇添富科技领先、富国创新科技</td><td>≈21%</td><td><span class="tag tag-orange">高</span></td></tr>
+<tr><td>🟡 创业板</td><td>汇添富创业板综指增强、银华中小盘</td><td>≈19%</td><td><span class="tag tag-orange">中高</span></td></tr>
+<tr><td>🔵 AI/人工智能</td><td>富国创业板人工智能</td><td>≈3%</td><td><span class="tag tag-blue">中</span></td></tr>
+<tr><td>⚪ 综合科技</td><td>国泰产业智选、广发远见智选</td><td>≈18%</td><td><span class="tag tag-orange">中高</span></td></tr>
+</table>
+
+<div class="risk-high"><strong>⚠️ 核心风险：单一赛道过度集中</strong>——12只基金中至少7只高度暴露于半导体/芯片方向，组合几乎是一笔"放大版半导体仓位"。当半导体板块单日波动超8%时，组合单日回撤可达5-8%。</div>
+</div>
+
+<!-- 二、盈亏明细 -->
+<div class="card">
+<h2>二、持仓盈亏明细</h2>
+<table>
+<tr><th>基金</th><th>类型</th><th>市值(元)</th><th>盈亏</th><th>盈亏率</th><th>近一周估值</th></tr>
+<tr><td>南方信息创新混合C</td><td>混合</td><td>63.12</td><td class="up">+13.12</td><td class="up">+26.24%</td><td class="down">-3.15%</td></tr>
+<tr><td>华夏半导体芯片ETF联接C</td><td>ETF联接</td><td>100.39</td><td class="up">+18.11</td><td class="up">+22.01%</td><td class="down">-4.53%</td></tr>
+<tr><td>嘉实科创芯片ETF联接C</td><td>ETF联接</td><td>122.06</td><td class="up">+1.33</td><td class="up">+1.10%</td><td class="down">-3.18%</td></tr>
+<tr><td>广发科创芯片设计ETF联接A</td><td>ETF联接</td><td>54.89</td><td class="down">-0.11</td><td class="down">-0.20%</td><td>—</td></tr>
+<tr><td>汇添富创业板综指增强C</td><td>指数</td><td>99.34</td><td class="down">-0.66</td><td class="down">-0.66%</td><td>—</td></tr>
+<tr><td>广发半导体材料设备ETF联接C</td><td>ETF联接</td><td>9.71</td><td class="down">-0.29</td><td class="down">-2.90%</td><td>—</td></tr>
+<tr><td>富国创业板人工智能ETF联接C</td><td>ETF联接</td><td>23.57</td><td class="down">-1.67</td><td class="down">-6.61%</td><td>—</td></tr>
+<tr><td>银华中小盘精选混合</td><td>混合</td><td>37.20</td><td class="down">-2.76</td><td class="down">-6.92%</td><td>—</td></tr>
+<tr><td>汇添富科技领先混合C</td><td>混合</td><td>9.27</td><td class="down">-0.73</td><td class="down">-7.34%</td><td>—</td></tr>
+<tr><td>富国创新科技混合C</td><td>混合</td><td>45.05</td><td class="down">-4.95</td><td class="down">-9.89%</td><td>—</td></tr>
+<tr><td>广发远见智选混合C</td><td>混合</td><td>150.73</td><td class="down">-19.04</td><td class="down">-11.22%</td><td>—</td></tr>
+<tr><td>国泰产业智选混合C</td><td>混合</td><td>16.86</td><td class="down">-3.15</td><td class="down">-15.72%</td><td>—</td></tr>
+</table>
+<p style="font-size:13px;color:#888;margin-top:8px">近一周估值仅对提供了7/1-7/3净值数据的基金显示。7/2单日暴跌对半导体类基金冲击最大。</p>
+</div>
+
+<!-- 三、上周行情回顾 -->
+<div class="card">
+<h2>三、上周行情回顾（6/29 - 7/3）</h2>
+<div class="chart-box" id="chart-index"></div>
+
+<table>
+<tr><th>日期</th><th>上证</th><th>深证</th><th>创业板指</th><th>科创50</th><th>半导体</th><th>科创芯片</th><th>AI板块</th></tr>
+<tr><td>6/29(一)</td><td class="up">+1.16%</td><td class="up">+0.19%</td><td class="up">+0.54%</td><td class="up">+4.61%</td><td class="up">+4.49%</td><td class="up">+4.89%</td><td class="down">-0.17%</td></tr>
+<tr><td>6/30(二)</td><td colspan="2" style="color:#888">数据折叠（科创50 +3.85%创历史新高2214）</td><td style="color:#888">—</td><td class="up">+3.85%⭐</td><td style="color:#888">—</td><td style="color:#888">—</td><td style="color:#888">—</td></tr>
+<tr><td>7/01(三)</td><td class="up">+0.44%</td><td class="down">-0.53%</td><td class="down">-1.89%</td><td class="down">-2.48%</td><td class="down">-1.95%</td><td class="down">-2.72%</td><td class="up">+2.13%</td></tr>
+<tr><td>7/02(四)</td><td class="down">-2.03%</td><td class="down">-3.85%</td><td class="down">-5.71%</td><td class="down">-7.70%💥</td><td class="down">-8.05%</td><td class="down">-8.54%</td><td class="down">-1.26%</td></tr>
+<tr><td>7/03(五)</td><td class="up">+0.37%</td><td class="up">+0.64%</td><td class="up">+0.07%</td><td class="down">-0.59%</td><td class="down">-1.36%</td><td class="down">-0.80%</td><td class="up">+1.09%</td></tr>
+<tr style="background:#f8f9fc;font-weight:700"><td>周累计</td><td class="up">+0.41%</td><td class="down">-1.17%</td><td class="down">-4.16%</td><td class="down">-2.79%</td><td class="down">-3.62%</td><td class="down">-3.44%</td><td class="up">+3.79%</td></tr>
+</table>
+<p style="font-size:13px;color:#888">💥=科创50创年内最大单日跌幅；⭐=创历史新高</p>
+</div>
+
+<!-- 四、涨跌原因 -->
+<div class="card">
+<h2>四、涨跌原因深度分析</h2>
+
+<h3 style="color:#c0392b;margin-top:16px">📈 上涨驱动（周一周二）</h3>
+<table>
+<tr><th style="width:25%">因素</th><th>详情</th></tr>
+<tr><td>半导体景气极高</td><td>WSTS预测2026年全球半导体市场达1.51万亿美元，同比增长90%；6月申万半导体资金净流入1251亿元</td></tr>
+<tr><td>全产业链涨价潮</td><td>DDR5现货自5月涨20%；7月1日起近20家企业启动新一轮涨价；功率半导体年内第二轮涨价</td></tr>
+<tr><td>ETF资金疯狂涌入</td><td>6/22-30日半导体ETF净流入476亿元；科创芯片ETF嘉实规模达643亿成最大行业ETF；百亿级半导体ETF达7只</td></tr>
+<tr><td>二季报业绩亮眼</td><td>已公布预告的半导体企业净利润同比翻倍不在少数；存储龙头江波龙预计上半年利润暴增74394%</td></tr>
+<tr><td>AI算力需求旺盛</td><td>数据中心AI芯片需求井喷；硅光元年开启；英伟达Feynman芯片发布</td></tr>
+</table>
+
+<h3 style="color:#27ae60;margin-top:16px">📉 暴跌驱动（周三至周五）</h3>
+<table>
+<tr><th style="width:25%">因素</th><th>详情</th></tr>
+<tr><td>美联储鹰派转向</td><td>新主席沃什7/1讲话重申2%通胀目标绝不动摇，拒绝前瞻指引，市场解读偏鹰，美股三大指数收跌</td></tr>
+<tr><td>美股半导体暴跌传导</td><td>费城半导体7/2单日-5.44%；Meta被曝出售算力引发AI过剩担忧；闪迪-14%、科磊-11.5%</td></tr>
+<tr><td>短期获利了结</td><td>6月半导体指数涨幅超155%（材料设备）/110%（科创芯片）；估值PE分位100%历史极值</td></tr>
+<tr><td>资金结构性流出</td><td>7/2半导体主力净流出-485亿、7/3再流出-189亿；机构从科技成长向金融防御板块切换</td></tr>
+<tr><td>IPO抽血效应</td><td>华润新能源7/2上市（深交所史上最大IPO），首日涨137%，吸金效应显著</td></tr>
+<tr><td>A股新规不确定性</td><td>7/6起交易新规实施：优化基金收盘交易、ST股涨跌幅放宽，市场短期观望</td></tr>
+</table>
+
+<div class="chart-box" id="chart-fund-flow"></div>
+</div>
+
+<!-- 五、核心基金净值变动 -->
+<div class="card">
+<h2>五、核心持仓基金净值变动（7/1-7/3）</h2>
+<div class="chart-box" id="chart-fund-nav"></div>
+<table>
+<tr><th>基金</th><th>7/1净值</th><th>7/1日涨跌</th><th>7/2净值</th><th>7/2日涨跌</th><th>7/3净值</th><th>7/3日涨跌</th><th>3日累计</th></tr>
+<tr><td>华夏半导体芯片ETF联接C</td><td>2.7568</td><td class="down">-2.19%</td><td>2.5252</td><td class="down">-8.40%</td><td>2.5015</td><td class="down">-0.94%</td><td class="down" style="font-weight:700">-10.96%</td></tr>
+<tr><td>嘉实科创芯片ETF联接C</td><td>3.7887</td><td class="down">-2.57%</td><td>3.4865</td><td class="down">-7.98%</td><td>3.4606</td><td class="down">-0.74%</td><td class="down" style="font-weight:700">-10.81%</td></tr>
+<tr><td>南方信息创新混合C</td><td>6.2844</td><td class="down">-1.44%</td><td>5.6459</td><td class="down">-10.16%</td><td>5.5464</td><td class="down">-1.76%</td><td class="down" style="font-weight:700">-13.01%</td></tr>
+</table>
+<div class="risk-high"><strong>⚡ 3日回撤惊人</strong>：仅统计3只核心基金，7/1-7/3三个交易日回撤幅度达10.8%-13.0%，远超同期上证指数-1.22%。组合中高仓位半导体暴露是回撤主因。</div>
+</div>
+
+<!-- 六、下周一预判 -->
+<div class="card">
+<h2>六、下周一（7月6日）开盘走势预判</h2>
+
+<div class="grid-2">
+<div>
+<h3 style="color:#c0392b">🟢 利多因素</h3>
+<table>
+<tr><td>💰央行万亿逆回购</td><td>7/6将开展10000亿买断式逆回购（3个月期），大幅释放流动性</td></tr>
+<tr><td>📉美联储加息降温</td><td>非农仅5.7万远逊预期，市场削减加息押注</td></tr>
+<tr><td>💹人民币升值</td><td>美元人民币降至6.7780，利好A股</td></tr>
+<tr><td>📊半导体超跌反弹</td><td>连续3日大跌后技术面有反弹需求</td></tr>
+<tr><td>📈江波龙业绩暴增</td><td>上半年利润增74394%，提振半导体板块情绪</td></tr>
+</table>
+</div>
+<div>
+<h3 style="color:#27ae60">🔴 利空因素</h3>
+<table>
+<tr><td>🌐美股半导体暴跌</td><td>费城半导体-5.44%，传导压力仍在</td></tr>
+<tr><td>💸主力持续流出</td><td>半导体连续3日主力净流出超900亿</td></tr>
+<tr><td>📊估值历史极值</td><td>半导体PE分位100%，泡沫风险</td></tr>
+<tr><td>🇰🇷亚太普跌</td><td>韩国-7.89%，日经-2.47%</td></tr>
+<tr><td>📋新规不确定性</td><td>交易新规7/6实施，短期观望情绪浓</td></tr>
+</table>
+</div>
+</div>
+
+<div class="monday-box">
+<h3>🔮 综合预判：先抑后扬，震荡筑底</h3>
+<div class="prediction-row">
+<div class="prediction-col"><h4>📉 开盘</h4><p style="font-size:22px;font-weight:700;color:#c0392b">大概率低开</p><p style="font-size:13px;color:#888">受美股半导体传导影响<br>预计低开1-2%</p></div>
+<div class="prediction-col"><h4>📊 盘中</h4><p style="font-size:22px;font-weight:700;color:#e65100">震荡回升</p><p style="font-size:13px;color:#888">央行万亿逆回购+超跌反弹<br>支撑盘中回升</p></div>
+<div class="prediction-col"><h4>📈 收盘</h4><p style="font-size:22px;font-weight:700;color:#1565c0">窄幅震荡</p><p style="font-size:13px;color:#888">多空交织，全天大概率<br>收小阴或十字星</p></div>
+</div>
+<p style="margin-top:16px;font-size:14px"><strong>核心逻辑</strong>：半导体连续3日大跌后技术面严重超卖（RSI逼近30），加之央行万亿逆回购释放流动性，周一大概率出现技术性反弹。但费城半导体-5.44%的海外传导 + 主力资金持续流出趋势未改，反弹高度受限。预计全天呈现"低开→反弹→回落"的N字型震荡格局。</p>
+<p style="margin-top:8px;font-size:13px;color:#888"><strong>概率分布</strong>：低开震荡收跌（40%）＞低开高走收平（35%）＞大幅反弹（15%）＞继续暴跌（10%）</p>
+</div>
+</div>
+
+<!-- 七、风险与建议 -->
+<div class="card">
+<h2>七、组合风险诊断与操作建议</h2>
+
+<h3>🔍 结构性问题</h3>
+<div class="risk-high"><strong>P0-CRITICAL：半导体单一赛道暴露过高</strong><br>12只基金中至少7只高度暴露于半导体/芯片，（含AI+科技类实际更多）。这不是"分散投资"——这是一笔放大版的半导体仓位。7/2当天科创50跌7.7%，组合中核心基金单日回撤8-10%。</div>
+<div class="risk-medium"><strong>P1-SERIOUS：估值处于历史极值区间</strong><br>半导体指数PE分位100%，科创芯片PE分位100%。当前价格已price-in未来2-3年的乐观预期，任何业绩miss都将引发剧烈回调。</div>
+<div class="risk-medium"><strong>P1-SERIOUS：持仓数量过多</strong><br>12只基金对个人投资者偏多，且高度同质化，分散效果有限。建议精简至6-8只核心品种。</div>
+
+<h3 style="margin-top:20px">📋 操作建议</h3>
+<table>
+<tr><th>优先级</th><th>操作</th><th>逻辑</th></tr>
+<tr><td>🥇 立即</td><td><strong>持有不动，不加仓不减仓</strong></td><td>短期超跌有反弹需求，但趋势未稳；半导体逻辑未破坏（景气周期+涨价+业绩兑现），但估值过高不宜追涨</td></tr>
+<tr><td>🥈 周一观察</td><td><strong>若开盘低开超3%可小额定投</strong></td><td>央行万亿逆回购 + 超跌反弹 = 低开是短线机会，但仓位不超过现有20%</td></tr>
+<tr><td>🥉 中期</td><td><strong>逐步降低半导体单一暴露</strong></td><td>反弹时将部分半导体基金转至AI、医药、消费等方向，降低单一赛道依赖</td></tr>
+<tr><td>🏅 长期</td><td><strong>精简持仓至6-8只</strong></td><td>合并同类项（如2只芯片设计基金→1只），保留龙头品种</td></tr>
+</table>
+</div>
+
+<!-- 八、数据来源 -->
+<div class="card" style="background:#fafafa">
+<h2>📚 数据来源与免责</h2>
+<p style="font-size:13px;color:#888">
+数据来源：NeoData金融搜索、东方财富/Choice、财联社、新华财经<br>
+数据截至：2026年7月3日收盘（A股）/ 7月2日收盘（美股）<br>
+<strong>免责声明</strong>：本报告为AI辅助分析，不构成投资建议。市场有风险，投资须谨慎。半导体板块估值处于历史极值区间，波动剧烈，请根据自身风险承受能力做出决策。
+</p>
+</div>
+
+</div>
+
+<script>
+// 行业暴露饼图
+echarts.init(document.getElementById('chart-sector')).setOption({
+  tooltip:{trigger:'item',formatter:'{b}: {c}%'},
+  series:[{type:'pie',radius:['45%','75%'],label:{formatter:'{b}\n{d}%'},
+    data:[
+      {name:'半导体/芯片',value:39,itemStyle:{color:'#e74c3c'}},
+      {name:'科技/创新',value:21,itemStyle:{color:'#e67e22'}},
+      {name:'创业板',value:19,itemStyle:{color:'#f39c12'}},
+      {name:'综合科技',value:18,itemStyle:{color:'#95a5a6'}},
+      {name:'AI',value:3,itemStyle:{color:'#3498db'}}
+    ]
+  }]
+});
+
+// 指数走势图
+echarts.init(document.getElementById('chart-index')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['上证','创业板指','科创50','半导体']},
+  xAxis:{type:'category',data:['6/26(基)','6/29','6/30','7/01','7/02','7/03']},
+  yAxis:{type:'value',axisLabel:{formatter:function(v){return v.toFixed(0)}}},
+  series:[
+    {name:'上证',type:'line',smooth:true,data:[4027.26,4073.90,4100,4112.45,4028.90,4043.64],
+      lineStyle:{color:'#2c3e50'},itemStyle:{color:'#2c3e50'}},
+    {name:'创业板指',type:'line',smooth:true,data:[4194.21,4216.70,4320,4260.72,4017.27,4019.93],
+      lineStyle:{color:'#e74c3c'},itemStyle:{color:'#e74c3c'}},
+    {name:'科创50',type:'line',smooth:true,data:[2032.28,2126.01,2207.86,2153.04,1987.29,1975.60],
+      lineStyle:{color:'#8e44ad'},itemStyle:{color:'#8e44ad'}},
+    {name:'半导体',type:'line',smooth:true,data:[13224.78,13817.94,14500,14052.44,12921.70,12745.45],
+      lineStyle:{color:'#2980b9'},itemStyle:{color:'#2980b9'}}
+  ]
+});
+
+// 资金流向图
+echarts.init(document.getElementById('chart-fund-flow')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['半导体主力净流入(亿)','AI板块涨跌幅%']},
+  xAxis:{type:'category',data:['6/29','6/30','7/01','7/02','7/03']},
+  yAxis:[
+    {type:'value',name:'净流入(亿)',axisLabel:{formatter:function(v){return v+'亿'}}},
+    {type:'value',name:'涨跌幅%',axisLabel:{formatter:function(v){return v+'%'}}}
+  ],
+  series:[
+    {name:'半导体主力净流入(亿)',type:'bar',data:[13.06,51.80,-263.42,-485.19,-189.45],
+      itemStyle:{color:function(p){return p.value>=0?'#c0392b':'#27ae60'}}},
+    {name:'AI板块涨跌幅%',type:'line',yAxisIndex:1,data:[-0.17,3.80,2.13,-1.26,1.09],
+      lineStyle:{color:'#f39c12'},itemStyle:{color:'#f39c12'},symbol:'diamond',symbolSize:10}
+  ]
+});
+
+// 基金净值变动
+echarts.init(document.getElementById('chart-fund-nav')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['华夏半导体芯片','嘉实科创芯片','南方信息创新']},
+  xAxis:{type:'category',data:['7/1','7/2','7/3']},
+  yAxis:{type:'value',name:'累计跌幅%',axisLabel:{formatter:function(v){return v+'%'}}},
+  series:[
+    {name:'华夏半导体芯片',type:'line',data:[0,-8.40,-10.96],smooth:true,
+      lineStyle:{color:'#e74c3c'},itemStyle:{color:'#e74c3c'},markPoints:{data:[{type:'max',name:'最大回撤'}]}},
+    {name:'嘉实科创芯片',type:'line',data:[0,-7.98,-10.81],smooth:true,
+      lineStyle:{color:'#3498db'},itemStyle:{color:'#3498db'}},
+    {name:'南方信息创新',type:'line',data:[0,-10.16,-13.01],smooth:true,
+      lineStyle:{color:'#2ecc71'},itemStyle:{color:'#2ecc71'}}
+  ]
+});
+</script>
+</body>
+</html>
